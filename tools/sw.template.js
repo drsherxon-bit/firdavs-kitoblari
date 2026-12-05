@@ -4,13 +4,18 @@ const BUILT = "__BUILT__";
 const CACHE = "firdavs-" + VERSION;
 const FILES = __FILES__;                 // [yo'l, fayl xeshi] — xesh o'zgarmagan fayl eski keshdan olinadi, qayta yuklanmaydi
 const MANIFEST = "./__manifest__.json";  // keshdagi yo'l → xesh ro'yxati (serverda bunday fayl yo'q)
+// Kitob audiolari alohida keshda: o'quvchi kitob bo'yicha saqlaydi (app/oflayn.js), ilova yangilanganda o'chmaydi.
+const AUDIO = "firdavs-audio";
+const AUDIO_MAN = "./__oflayn__.json";   // audio keshidagi yo'l (oldida ./ yo'q) → xesh
+
+const json = (o) => new Response(JSON.stringify(o), { headers: { "Content-Type": "application/json" } });
 
 self.addEventListener("install", (e) => {
   e.waitUntil((async () => {
     const c = await caches.open(CACHE);
     let old = null, oldMan = {};
     for (const k of await caches.keys()) {
-      if (k === CACHE || !k.startsWith("firdavs-")) continue;
+      if (k === CACHE || k === AUDIO || !k.startsWith("firdavs-")) continue;
       const oc = await caches.open(k);
       const m = await oc.match(MANIFEST);
       if (m) { old = oc; oldMan = await m.json(); break; }
@@ -27,13 +32,31 @@ self.addEventListener("install", (e) => {
     }));
     const man = {};
     for (const [f, h] of FILES) man[f] = h;
-    await c.put(MANIFEST, new Response(JSON.stringify(man), { headers: { "Content-Type": "application/json" } }));
+    await c.put(MANIFEST, json(man));
+    // Oldingi nusxalar audioni o'rnatishda yuklab olgan edi: o'sha fayllar audio keshiga ko'chadi —
+    // o'quvchi ularni qayta yuklamaydi, kutubxonada «saqlangan» bo'lib ko'rinadi.
+    if (old) {
+      try {
+        const ac = await caches.open(AUDIO);
+        const r0 = await ac.match(AUDIO_MAN);
+        const am = r0 ? await r0.json() : {};
+        let moved = 0;
+        for (const f of Object.keys(oldMan)) {
+          if (!/^\.\/audio\/.+\.mp3$/.test(f)) continue;
+          const key = f.slice(2);
+          if (am[key]) continue;
+          const r = await old.match(f, { ignoreSearch: true });
+          if (r) { await ac.put(key, r); am[key] = oldMan[f]; moved++; }
+        }
+        if (moved) await ac.put(AUDIO_MAN, json(am));
+      } catch (err) {}
+    }
   })());
 });
 
 self.addEventListener("activate", (e) => {
   e.waitUntil((async () => {
-    for (const k of await caches.keys()) if (k !== CACHE) await caches.delete(k);
+    for (const k of await caches.keys()) if (k !== CACHE && k !== AUDIO) await caches.delete(k);
     await self.clients.claim();
   })());
 });
@@ -68,11 +91,11 @@ async function networkFirst(req) {
   }
 }
 
-// audio: keshdagi to'liq fayldan Range (206) javob yasaladi — Safari/Chrome pleyeri shuni kutadi;
-// tarmoqdan kelgan qisman (206) javob keshlanmaydi
+// audio: saqlangan to'liq fayldan Range (206) javob yasaladi — Safari/Chrome pleyeri shuni kutadi.
+// Saqlanmagan audio tarmoqdan olinadi (saqlash — faqat «Oflayn saqlash» tugmasi bilan, app/oflayn.js).
 async function audio(req) {
   const url = req.url.split("?")[0];
-  const cached = await caches.match(url);
+  const cached = (await (await caches.open(AUDIO)).match(url)) || (await caches.match(url));
   const rh = req.headers.get("range");
   if (cached) {
     if (!rh) return cached;
@@ -88,9 +111,7 @@ async function audio(req) {
       "Content-Range": "bytes " + a + "-" + b + "/" + total,
       "Content-Length": String(b - a + 1), "Accept-Ranges": "bytes" } });
   }
-  const res = await fetch(req);
-  if (res.status === 200 && !rh) (await caches.open(CACHE)).put(url, res.clone());
-  return res;
+  return fetch(req);
 }
 
 self.addEventListener("fetch", (e) => {

@@ -141,6 +141,19 @@
   .book .b-st b { color: var(--c); font-weight: 700; }
   .book .chev { color: var(--line); }
   .hint { color: var(--muted); font-size: 0.8rem; margin: 14px 0 0; }
+  /* kitob audiolari: oflayn saqlaş qatori (kitob ostida) */
+  .ofl { display: flex; align-items: center; gap: 10px; margin: -4px 0 10px 58px; font-size: 0.76rem; color: var(--muted); }
+  .ofl[hidden] { display: none; }
+  .ofl .ofl-t { flex: 1; min-width: 0; }
+  .ofl .ofl-t.ok { color: var(--c); font-weight: 700; }
+  .ofl .ofl-t.err { color: #B3261E; }
+  .ofl .ofl-p { display: block; height: 3px; margin-top: 5px; border-radius: 2px; background: var(--line); overflow: hidden; }
+  .ofl .ofl-p i { display: block; height: 100%; background: var(--c); }
+  .ofl button {
+    flex: none; border: 1px solid var(--c); background: transparent; color: var(--c); border-radius: 8px;
+    padding: 6px 11px; font: inherit; font-weight: 700; cursor: pointer;
+  }
+  .ofl button.sokin { border-color: var(--line); color: var(--muted); }
 
   /* ---- pastki izohlar ---- */
   .foot { margin-top: 30px; padding-top: 14px; border-top: 1px solid var(--line); color: var(--muted); font-size: 0.8rem; display: flex; flex-wrap: wrap; gap: 4px 18px; align-items: center; }
@@ -196,6 +209,7 @@
 </div>
 <div class="toast" id="toast" hidden><span>Kitoblarning yangi nusxasi bor.</span><button type="button" id="reload">Yangilaş</button></div>
 
+<script src="app/oflayn.js"></script>
 <script>
 (function () {
   "use strict";
@@ -328,10 +342,13 @@
         '<span class="bx"><span class="b-uz">' + esc(b.uz) + "</span>" +
         '<span class="b-ar">' + esc(b.ar) + "</span>" +
         '<span class="b-st">' + st + "</span></span>" + CHEV + "</a>";
+      if (b.audio || b.mp3 || b.oflayn)
+        h += '<div class="ofl" data-slug="' + esc(b.slug) + '" data-nom="' + esc(b.uz) + '" hidden><span class="ofl-t"></span><button type="button"></button></div>';
     });
     h += "</div>";
-    if (key === "audio") h += '<p class="hint">Audiolar kitob içida ham bor: mavzu yonidagi ▶ tugma.</p>';
+    if (key === "audio") h += '<p class="hint">Audiolar kitob içida ham bor: mavzu yonidagi ▶ tugma. «Oflayn saqlaş» — internetsiz eşitiş uçun.</p>';
     document.getElementById("view").innerHTML = h;
+    if (window.FirdavsOflayn) window.FirdavsOflayn.paint();
   }
 
   /* ---- davom etiş kartasi ---- */
@@ -400,7 +417,7 @@
   if ("serviceWorker" in navigator) {
     var hadSW = !!navigator.serviceWorker.controller;   // birinçi örnatişda sahifa qayta yuklanmasin
     navigator.serviceWorker.register("sw.js").then(function (reg) {
-      function ready() { status(true, "Internetsiz ham oçiladi"); }
+      function ready() { status(true, "Kitoblar internetsiz ham oçiladi"); }
       function offer(w) {                                 // yangi nusxa tayyor — foydalanuvçi «Yangilaş» bosadi
         ready();
         var t = document.getElementById("toast"); t.hidden = false;

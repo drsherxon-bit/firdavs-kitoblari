@@ -114,22 +114,40 @@ for (const b of BOOKS) {
   console.log("→ kitob/" + b.slug + ".html  " + (html.length / 1024).toFixed(0) + " KB");
 }
 
-// 5. Service worker: keshlanadigan fayllar ro'yxati + versiya
+const sha = (buf) => crypto.createHash("sha1").update(buf).digest("hex");
+
+// 5. Kitob audiolari — o'rnatishda yuklanmaydi; o'quvchi kitob bo'yicha «Oflayn saqlash» ni bosadi (app/oflayn.js).
+//    app/oflayn.json: { slug: { files: [[yo'l, xesh, bayt], ...], bytes } }. Kitobning audio papkalari:
+//    "audio" (ustoz normativlari), "mp3" (so'zlashuv), "oflayn" (boshqa: Qoida 4 inshosi, Daftar 3 imlosi).
+//    audio/d3 (bosma daftardagi QR uchun butun dars audiosi) ilovada ishlatilmaydi — hech bir kitobga kirmaydi.
+const tabiiy = (a, b) => a.localeCompare(b, "en", { numeric: true });
+const oflayn = {};
+for (const b of BOOKS) {
+  const files = [];
+  for (const id of [b.audio, b.mp3, b.oflayn].filter(Boolean)) {
+    const dir = path.join(ROOT, "audio", id);
+    if (!fs.existsSync(dir)) { console.warn("  audio papkasi yo'q: audio/" + id); continue; }
+    for (const f of fs.readdirSync(dir).filter((x) => x.endsWith(".mp3")).sort(tabiiy)) {
+      const buf = fs.readFileSync(path.join(dir, f));
+      files.push(["audio/" + id + "/" + f, sha(buf).slice(0, 12), buf.length]);
+    }
+  }
+  if (files.length) oflayn[b.slug] = { files, bytes: files.reduce((s, x) => s + x[2], 0) };
+}
+fs.writeFileSync(path.join(ROOT, "app", "oflayn.json"), JSON.stringify(oflayn));
+console.log("app/oflayn.json  " + Object.entries(oflayn).map(([s, o]) => s + " " + o.files.length + " (" + (o.bytes / 1048576).toFixed(1) + " MB)").join(", "));
+
+// 6. Service worker: o'rnatishda keshlanadigan fayllar (audio .mp3 dan tashqari hammasi) + versiya
 const list = ["./", "./manifest.webmanifest", "./normativ.html"];
-// faqat bosma kitobdagi QR uchun: ilovada ishlatilmaydi, oflayn keshga olinmaydi (tarmoqdan ochiladi)
-// d3i (Daftar 3 imlo bo'laklari) ham hozircha tarmoqdan: audioni oflayn keshga qo'shish — 12.11 qarori bo'yicha eng oxirida
-const FAQAT_QR = ["audio/q4/", "audio/d3/", "audio/d3i/"];
 const walk = (dir, pre) => {
   if (!fs.existsSync(dir)) return;
   for (const f of fs.readdirSync(dir)) {
     const p = path.join(dir, f);
-    if (fs.statSync(p).isDirectory()) { if (!FAQAT_QR.includes(pre + f + "/")) walk(p, pre + f + "/"); }
-    else list.push("./" + pre + f);
+    if (fs.statSync(p).isDirectory()) walk(p, pre + f + "/");
+    else if (!(pre.startsWith("audio/") && f.endsWith(".mp3"))) list.push("./" + pre + f);
   }
 };
 for (const d of ["app", "fonts", "icons", "kitob", "audio"]) walk(path.join(ROOT, d), d + "/");
-
-const sha = (buf) => crypto.createHash("sha1").update(buf).digest("hex");
 const h = crypto.createHash("sha1");
 h.update(fs.readFileSync(path.join(ROOT, "index.html")));
 // har fayl uchun alohida xesh: o'zgarmagan fayl telefonda qayta yuklanmaydi (sw.js install)

@@ -74,5 +74,12 @@ faqat **https** da ishlaydi. Play Market kerak bo‘lsa shu papka Capacitor bila
   (darsni boshidan oxirigacha o‘zi tinglatadi) va tinglangan audioda «✓ tinglandi» (`firdavs:heard:<id>`).
   Bosma kitob muqovasidagi QR kod shu manzilga olib keladi
   (Madina 1: `normativ.html?kitob=madina-1`, Madina 2: `normativ.html?kitob=madina-2`).
-- Oflayn: audiolar ham keshlanadi (birinchi o‘rnatishda ~90 MB); `sw.js` keshdagi fayldan Range (206) javob yasaydi,
-  shuning uchun pleyerda oldinga/orqaga o‘tkazish internetsiz ham ishlaydi.
+- Oflayn — **kitob bo‘yicha** (2026-12-05): o‘rnatishda faqat ilova va kitoblar yuklanadi (~9 MB), audio emas.
+  Kutubxonada va Normativlar sahifasida audiosi bor har kitob ostida «Oflayn saqlaş» qatori bor (`app/oflayn.js`):
+  bosilsa faqat o‘sha kitobning audiolari `firdavs-audio` keshiga tushadi (yuklanish ko‘rinadi, to‘xtatish, davom
+  ettirish, «Öçiriş»). Ro‘yxat `app/oflayn.json` — `build.js` yozadi: kitobning `audio`, `mp3` va `oflayn` papkalari
+  (`oflayn`: Qoida 4 — `q4`, Daftar 3 — `d3i`), har fayl xeshi bilan; xesh o‘zgarsa qatorda «Yangilaş» chiqadi.
+  `firdavs-audio` ilova yangilanganda o‘chmaydi; oldingi nusxalar o‘rnatishda yuklagan audio yangi nusxaga
+  o‘tishda shu keshga ko‘chiriladi (o‘quvchi qayta yuklamaydi). `sw.js` saqlangan fayldan Range (206) javob yasaydi,
+  shuning uchun pleyerda oldinga/orqaga o‘tkazish internetsiz ham ishlaydi; saqlanmagan audio tarmoqdan olinadi.
+  `audio/d3` (bosma daftardagi QR uchun butun dars audiosi) hech bir kitobga kirmaydi.
