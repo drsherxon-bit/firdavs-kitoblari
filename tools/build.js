@@ -66,6 +66,12 @@ for (const b of BOOKS) {
   if (!fs.existsSync(inFile)) { console.warn("yo'q: " + inFile); continue; }
   let html = fs.readFileSync(inFile, "utf8");
 
+  // 0. Kitobga xos yo'l almashtirishlari (books.json "yol": [[artifactdagi, ilovadagi], ...])
+  for (const [eski, yangi] of b.yol || []) {
+    if (!html.includes(eski)) console.warn("  yol topilmadi: " + eski);
+    html = html.split(eski).join(yangi);
+  }
+
   // 1. Google Fonts → lokal shriftlar
   html = html.replace(/<link[^>]*fonts\.g(oogleapis|static)\.com[^>]*>\s*/g, "");
   html = html.replace(/<title>/, '<link rel="stylesheet" href="../fonts/fonts.css">\n<title>');
@@ -111,7 +117,8 @@ for (const b of BOOKS) {
 // 5. Service worker: keshlanadigan fayllar ro'yxati + versiya
 const list = ["./", "./manifest.webmanifest", "./normativ.html"];
 // faqat bosma kitobdagi QR uchun: ilovada ishlatilmaydi, oflayn keshga olinmaydi (tarmoqdan ochiladi)
-const FAQAT_QR = ["audio/q4/", "audio/d3/"];
+// d3i (Daftar 3 imlo bo'laklari) ham hozircha tarmoqdan: audioni oflayn keshga qo'shish — 12.11 qarori bo'yicha eng oxirida
+const FAQAT_QR = ["audio/q4/", "audio/d3/", "audio/d3i/"];
 const walk = (dir, pre) => {
   if (!fs.existsSync(dir)) return;
   for (const f of fs.readdirSync(dir)) {
