@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Normativlar — Firdavs kitoblari</title>
-<meta name="description" content="Madina kitoblarining normativ matnlari: ustoz o‘qigan audiolar, kitob bo‘yicha.">
+<meta name="description" content="Madina kitoblarining normativ matnlari: ustoz öqigan audiolar, kitob böyiça.">
 <meta name="theme-color" content="#FBF9F2" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#27251E" media="(prefers-color-scheme: dark)">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -51,7 +51,7 @@
   .ib:active { color: var(--accent); border-color: var(--accent); }
   .t-sub { color: var(--muted); font-size: 0.84rem; margin: 0 0 12px; }
 
-  /* kitob tanlash */
+  /* kitob tanlaş */
   .pick { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 18px; }
   .pick button {
     border: 1px solid var(--line); background: var(--card); color: var(--ink); border-radius: 999px;
@@ -71,7 +71,7 @@
   }
   .dars h2::after { content: ""; flex: 1; height: 1px; background: var(--asl); opacity: 0.35; }
   .dars h2 .h-ar { font-family: "Amiri", serif; direction: rtl; font-size: 1.05rem; letter-spacing: 0; text-transform: none; }
-  /* dars sarlavhasi ostidagi qator: jami · tinglangani · ketma-ket · kitobda ochish */
+  /* dars sarlavhasi ostidagi qator: jami · tinglangani · ketma-ket · kitobda oçiş */
   .dmeta { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; margin: 0 0 8px; font-size: 0.74rem; color: var(--muted); font-variant-numeric: tabular-nums; }
   .dmeta > span { white-space: nowrap; }
   .dmeta .seq {
@@ -145,14 +145,14 @@
     </div>
     <button class="ib" id="theme" type="button" aria-label="Mavzu"></button>
   </header>
-  <p class="t-sub">Har mavzuning normativ matni — ustoz o‘qishi (arabcha + tarjima). Kitobni tanlang.</p>
+  <p class="t-sub">Har mavzuning normativ matni — ustoz öqişi (arabça + tarjima). Kitobni tanlang.</p>
 
   <div class="pick" id="pick"></div>
   <div id="list"><p class="empty">Yuklanmoqda…</p></div>
 
   <footer class="foot"><span id="cnt"></span></footer>
 </div>
-<div class="toast" id="toast" hidden><span>Kitoblarning yangi nusxasi bor.</span><button type="button" id="reload">Yangilash</button></div>
+<div class="toast" id="toast" hidden><span>Kitoblarning yangi nusxasi bor.</span><button type="button" id="reload">Yangilaş</button></div>
 
 <script>
 (function () {
@@ -195,7 +195,7 @@
     btn.querySelector(".ad").textContent = fmt(t > 0 && !a.ended ? t : d);
     var r = row(), bar = r && r.querySelector(".bar");
     if (bar) bar.style.width = (d ? Math.min(100, t / d * 100) : 0) + "%";
-    if (d && t / d > 0.9 && r) markHeard(r);          // oxirigacha yetdi — «tinglandi»
+    if (d && t / d > 0.9 && r) markHeard(r);          // oxirigaça yetdi — «tinglandi»
   }
   function stop() {
     if (!btn) return;
@@ -206,7 +206,7 @@
     btn.querySelector(".ad").textContent = fmt(parseFloat(btn.getAttribute("data-dur")) || 0);
     btn = null;
   }
-  /* ---- tinglangan audiolar (shu brauzerda saqlanadi) ---- */
+  /* ---- tinglangan audiolar (şu brauzerda saqlanadi) ---- */
   var heard = {}, heardKey = "";
   function loadHeard(id) {
     heardKey = "firdavs:heard:" + id;
@@ -230,7 +230,7 @@
     if (cnt.getAttribute("data-base")) cnt.textContent = cnt.getAttribute("data-base") + (all ? " · " + all + " tinglandi" : "");
   }
 
-  /* ---- ketma-ket tinglash (dars bo'yicha) ---- */
+  /* ---- ketma-ket tinglaş (dars böyiça) ---- */
   var seqSec = null;
   function seqStop() {
     if (!seqSec) return;
@@ -263,7 +263,7 @@
   }
   document.addEventListener("click", function (e) {
     var sq = e.target.closest ? e.target.closest(".seq") : null;
-    if (sq) {                                        /* darsni boshidan ketma-ket tinglash */
+    if (sq) {                                        /* darsni boşidan ketma-ket tinglaş */
       e.preventDefault();
       var sec = sq.closest("section.dars");
       if (seqSec === sec) { if (a) a.pause(); seqStop(); return; }
@@ -292,7 +292,7 @@
     p.play().catch(function () {});
   });
 
-  /* ---- kitoblar va ro'yxat ---- */
+  /* ---- kitoblar va röyxat ---- */
   var pick = document.getElementById("pick"), list = document.getElementById("list"), cnt = document.getElementById("cnt");
   var books = [], current = null;
   function generic(it) { return it.title === "Dars matni" || /^[(«]?\s*[؀-ۿ]{1,2}\s*[)»]?$/.test(it.title) || /^\(\s*[٠-٩]+\s*\)$/.test(it.title); }
@@ -309,23 +309,23 @@
       html += '<section class="dars" data-dars="' + d + '"><h2>' + d + '-dars <span class="h-ar">' + esc(t) + '</span></h2>' +
         '<div class="dmeta"><span>' + items.length + ' ta audio · ' + fmt(tot) + '</span><span class="hc"></span>' +
         '<button type="button" class="seq">' + PLAY + 'Ketma-ket</button>' +
-        '<a href="kitob/' + esc(b.slug) + '.html#dars-' + d + '">kitobda ochish ›</a></div><div class="list">';
+        '<a href="kitob/' + esc(b.slug) + '.html#dars-' + d + '">kitobda oçiş ›</a></div><div class="list">';
       items.forEach(function (it) {
         html += '<div class="it' + (heard[it.n] ? " heard" : "") + '" data-n="' + it.n + '">' +
           '<span class="aud"><span class="sk" hidden>' +
             '<button type="button" class="sb" data-skip="-5" aria-label="5 soniya orqaga"><svg viewBox="0 0 24 24" aria-hidden="true">' + ARC + '<text x="12" y="16.4" text-anchor="middle">5</text></svg></button>' +
             '<button type="button" class="sb" data-skip="5" aria-label="5 soniya oldinga"><svg viewBox="0 0 24 24" aria-hidden="true"><g transform="matrix(-1 0 0 1 24 0)">' + ARC + '</g><text x="12" y="16.4" text-anchor="middle">5</text></svg></button>' +
           '</span>' +
-          '<button class="au" type="button" data-src="' + esc(it.file) + '" data-dur="' + it.dur + '" aria-label="Tinglash (' + fmt(it.dur) + ')">' +
+          '<button class="au" type="button" data-src="' + esc(it.file) + '" data-dur="' + it.dur + '" aria-label="Tinglaş (' + fmt(it.dur) + ')">' +
             '<svg viewBox="0 0 24 24" aria-hidden="true"><path class="p" d="M8 5v14l11-7z"/><path class="q" d="M6 5h4v14H6zM14 5h4v14h-4z"/></svg><span class="ad">' + fmt(it.dur) + '</span></button></span>' +
-          '<div class="tt">' + esc(it.title) + '<span class="k">' + (it.kind === "mashq" ? "mashq" : "matn") + '</span></div>' +
+          '<div class="tt">' + esc(it.title) + '<span class="k">' + (it.kind === "mashq" ? "maşq" : "matn") + '</span></div>' +
           (generic(it) && it.snippet ? '<div class="sn">' + esc(it.snippet) + ' …</div>' : "") +
           '<div class="meta">' + (it.nrm ? '<span>normativ <b>' + esc(it.nrm) + '</b></span>' : "") + '<span>audio ' + fmt(it.dur) + '</span><span>№ ' + it.n + '</span><span class="hd">' + CHECK + 'tinglandi</span></div>' +
           '<i class="bar"></i></div>';
       });
       html += '</div></section>';
     });
-    list.innerHTML = html || '<p class="empty">Bu kitob uchun audio hali yo‘q.</p>';
+    list.innerHTML = html || '<p class="empty">Bu kitob uçun audio hali yöq.</p>';
     cnt.setAttribute("data-base", idx.items.length + " ta audio · " + order.length + " dars");
     paintCounts();
   }
@@ -339,7 +339,7 @@
     loadHeard(b.audio);
     fetch("audio/" + b.audio + "/index.json").then(function (r) { return r.json(); })
       .then(function (idx) { if (current === slug) render(idx, b); })
-      .catch(function () { list.innerHTML = '<p class="empty">Ro‘yxat yuklanmadi.</p>'; });
+      .catch(function () { list.innerHTML = '<p class="empty">Röyxat yuklanmadi.</p>'; });
   }
   fetch("app/books.json").then(function (r) { return r.json(); }).then(function (all) {
     books = all.filter(function (b) { return b.kind === "asl"; });
@@ -355,7 +355,7 @@
     choose(q || get("firdavs:nrm-book") || first);
   });
 
-  /* oflayn xizmatchi: yangi nusxa kutayotgan bo'lsa (masalan, QR orqali kelganda) — «Yangilash» */
+  /* oflayn xizmatçi: yangi nusxa kutayotgan bölsa (masalan, QR orqali kelganda) — «Yangilaş» */
   if ("serviceWorker" in navigator) {
     var hadSW = !!navigator.serviceWorker.controller;
     navigator.serviceWorker.register("sw.js").then(function (reg) {

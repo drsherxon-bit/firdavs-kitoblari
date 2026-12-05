@@ -1,7 +1,7 @@
 {
   "name": "Firdavs kitoblari",
   "short_name": "Firdavs",
-  "description": "Madina kitobi, Qoida sharhlari va o‘quvchi daftarlari — oflayn kutubxona",
+  "description": "Madina kitobi, Qoida şarhlari va öquvçi daftarlari — oflayn kutubxona",
   "lang": "uz",
   "start_url": "./",
   "scope": "./",

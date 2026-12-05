@@ -1,6 +1,6 @@
-/* Firdavs kitoblari — o'quvchi qobig'i (kitob ichida ishlaydi):
-   pastki panel · mundarija · ko'rinish (mavzu, harf, qator oralig'i) · ustoz audiosi uchun pleyer.
-   Kitobning o'z matniga tegmaydi: faqat qobiq qo'shiladi. */
+/* Firdavs kitoblari — öquvçi qobiği (kitob içida işlaydi):
+   pastki panel · mundarija · köriniş (mavzu, harf, qator oraliği) · ustoz audiosi uçun pleyer.
+   Kitobning öz matniga tegmaydi: faqat qobiq qöşiladi. */
 (function () {
   "use strict";
   var root = document.documentElement;
@@ -34,7 +34,7 @@
     fwd5: '<svg viewBox="0 0 24 24"><g transform="matrix(-1 0 0 1 24 0)"><path class="arc" d="M12 6A7 7 0 1 1 5.94 9.5" fill="none" stroke="currentColor" stroke-width="2"/><path class="ah" d="M12.4 2.4V9.6L7.6 6z"/></g><text x="12" y="16.4" text-anchor="middle">5</text></svg>'
   };
 
-  /* ================= 1. Ko'rinish: mavzu, harf, qator oralig'i ================= */
+  /* ================= 1. Köriniş: mavzu, harf, qator oraliği ================= */
   var theme = get(K.theme) || "";
   function applyTheme() {
     if (theme === "dark" || theme === "light") { root.setAttribute("data-theme", theme); root.style.colorScheme = theme; }
@@ -46,9 +46,9 @@
   function applyZoom() { root.style.setProperty("--fk-zoom", zoom.toFixed(2)); }
   applyZoom();
 
-  /* Qator oralig'i: har elementning O'Z nisbati (line-height ÷ font-size) topiladi va
-     shu nisbat ko'paytiriladi — kitobning uslubi buzilmaydi, harakatlar bir-biriga tegmaydi. */
-  var LEADS = [0.94, 1, 1.18], LEAD_NAMES = ["Ixcham", "Oddiy", "Keng"];
+  /* Qator oraliği: har elementning ÖZ nisbati (line-height ÷ font-size) topiladi va
+     şu nisbat köpaytiriladi — kitobning uslubi buzilmaydi, harakatlar bir-biriga tegmaydi. */
+  var LEADS = [0.94, 1, 1.18], LEAD_NAMES = ["Ixçam", "Oddiy", "Keng"];
   var LEAD_SEL = "p, li, td, th, dd, dt, figcaption, blockquote, .ar, .lt";
   var lead = parseFloat(get(K.lead)) || 1, leadEls = null;
   function applyLead() {
@@ -57,7 +57,7 @@
     if (!leadEls) {
       leadEls = [];
       var all = document.querySelectorAll(LEAD_SEL);
-      for (var i = 0; i < all.length; i++) {            // avval faqat O'QILADI — bitta hisob-kitob
+      for (var i = 0; i < all.length; i++) {            // avval faqat ÖQILADI — bitta hisob-kitob
         var st = getComputedStyle(all[i]), lh = parseFloat(st.lineHeight), fs = parseFloat(st.fontSize);
         if (!lh || !fs) continue;                       // "normal" — tegilmaydi
         leadEls.push([all[i], lh / fs]);
@@ -117,7 +117,7 @@
     return best === null ? null : toc[best];
   }
 
-  /* ================= 3. O'qilgan joy va o'qilgan darslar ================= */
+  /* ================= 3. Öqilgan joy va öqilgan darslar ================= */
   var readMap = jget(K.read) || {};
   if (!readMap.d) readMap.d = {};
 
@@ -181,23 +181,23 @@
 
   /* ================= 4. Pastki panel ================= */
   var hasAudio = !!document.querySelector(".au[data-dur]");
-  /* «Kutubxona» kitob turgan bo'limga qaytaradi (kutubxona ikki bosqichli) */
+  /* «Kutubxona» kitob turgan bölimga qaytaradi (kutubxona ikki bosqiçli) */
   function homeHash() {
     var k = root.getAttribute("data-kind");
     return k === "asl" ? "#madina" : k === "qoida" ? "#qoida" : k === "daftar" ? "#daftar" : "";
   }
   var bar = node("nav", "fk-bar");
-  bar.setAttribute("aria-label", "O‘quvchi paneli");
+  bar.setAttribute("aria-label", "Öquvçi paneli");
   bar.innerHTML =
     '<i class="fk-prog" data-fk></i>' +
     '<a class="fk-home" href="../index.html' + homeHash() + '">' + ic.home + "<span>Kutubxona</span></a>" +
     '<button class="fk-toc" type="button">' + ic.list + "<span>Mundarija</span></button>" +
-    '<button class="fk-view" type="button"><b>Aa</b><span>Ko‘rinish</span></button>' +
+    '<button class="fk-view" type="button"><b>Aa</b><span>Köriniş</span></button>' +
     (hasAudio ? '<a class="fk-nrm" href="../normativ.html?kitob=' + esc(slug) + '">' + ic.wave + "<span>Normativ</span></a>" : "");
   document.body.appendChild(bar);
   var prog = bar.querySelector(".fk-prog");
 
-  /* ================= 5. Varaq (mundarija / ko'rinish) ================= */
+  /* ================= 5. Varaq (mundarija / köriniş) ================= */
   var dim = node("div", "fk-dim"), sheet = node("div", "fk-sheet");
   dim.hidden = true; sheet.hidden = true;
   document.body.appendChild(dim); document.body.appendChild(sheet);
@@ -216,7 +216,7 @@
   dim.addEventListener("click", closeSheet);
   document.addEventListener("keydown", function (e) { if (e.key === "Escape" && !sheet.hidden) closeSheet(); });
   sheet.addEventListener("click", function (e) { if (e.target.closest && e.target.closest(".fk-x")) closeSheet(); });
-  /* varaqni pastga surib yopish */
+  /* varaqni pastga surib yopiş */
   sheet.addEventListener("pointerdown", function (e) {
     var h = e.target.closest && e.target.closest(".fk-grab, .fk-head");
     if (!h) return;
@@ -232,14 +232,14 @@
   });
   function head(title, sub) {
     return '<i class="fk-grab" data-fk></i><div class="fk-head" data-fk><div><h3>' + esc(title) + "</h3>" +
-      (sub ? "<p>" + esc(sub) + "</p>" : "") + '</div><button class="fk-x" type="button" aria-label="Yopish" data-fk>' + ic.close + "</button></div>";
+      (sub ? "<p>" + esc(sub) + "</p>" : "") + '</div><button class="fk-x" type="button" aria-label="Yopiş" data-fk>' + ic.close + "</button></div>";
   }
 
   /* ---- mundarija ---- */
   bar.querySelector(".fk-toc").addEventListener("click", function () {
-    var c = current(), sub = readMap.n ? readMap.done + "/" + readMap.n + " bo‘lim o‘qildi · " + (readMap.pct || 0) + "%" : "";
+    var c = current(), sub = readMap.n ? readMap.done + "/" + readMap.n + " bölim öqildi · " + (readMap.pct || 0) + "%" : "";
     var h = head("Mundarija", sub) + '<div class="fk-body" data-fk>';
-    if (!toc.length) h += '<p class="fk-empty" data-fk>Bu kitobda bo‘limlar ro‘yxati yo‘q.</p>';
+    if (!toc.length) h += '<p class="fk-empty" data-fk>Bu kitobda bölimlar röyxati yöq.</p>';
     for (var i = 0; i < toc.length; i++) {
       var x = toc[i], p = Math.min(100, readMap.d[x.id] || 0), now = c && c.id === x.id;
       var state = p >= 92 ? '<span class="s" data-fk>' + ic.check + "</span>"
@@ -259,7 +259,7 @@
     });
   });
 
-  /* ---- ko'rinish ---- */
+  /* ---- köriniş ---- */
   function seg(name, items, val) {
     var h = '<div class="fk-seg" data-fk role="group">';
     for (var i = 0; i < items.length; i++) {
@@ -269,21 +269,21 @@
     return h + "</div>";
   }
   function setSheet() {
-    var h = head("Ko‘rinish", "Mavzu, harf kattaligi va qator oralig‘i") + '<div class="fk-body" data-fk><div class="fk-set" data-fk>' +
+    var h = head("Köriniş", "Mavzu, harf kattaligi va qator oraliği") + '<div class="fk-body" data-fk><div class="fk-set" data-fk>' +
       '<div class="fk-r" data-fk><span class="k" data-fk>Mavzu</span>' +
       seg("theme", [["", ic.auto + "Avto"], ["light", ic.sun + "Kunduz"], ["dark", ic.moon + "Tungi"]], theme) + "</div>" +
       '<div class="fk-r" data-fk><span class="k" data-fk>Harf</span><div class="fk-step" data-fk>' +
-      '<button type="button" data-z="-1" aria-label="Kichikroq" data-fk>A−</button>' +
+      '<button type="button" data-z="-1" aria-label="Kiçikroq" data-fk>A−</button>' +
       '<span class="v" data-fk id="fk-zv">' + Math.round(zoom * 100) + "%</span>" +
       '<button type="button" data-z="1" aria-label="Kattaroq" data-fk>A+</button></div></div>' +
       '<div class="fk-r" data-fk><span class="k" data-fk>Qator</span>' +
       seg("lead", [[LEADS[0], LEAD_NAMES[0]], [LEADS[1], LEAD_NAMES[1]], [LEADS[2], LEAD_NAMES[2]]], lead) + "</div>" +
       '<div class="fk-prev" data-fk>هٰذا بَيْتٌ. ذٰلِكَ مَسْجِدٌ.</div>' +
-      '<button class="fk-reset" type="button" data-fk>Standart holatga qaytarish</button>' +
+      '<button class="fk-reset" type="button" data-fk>Standart holatga qaytariş</button>' +
       "</div></div>";
     openSheet(h);
   }
-  /* sozlamalar tugmalari — bitta marta ulanadi (varaq ichi har safar qayta chiziladi) */
+  /* sozlamalar tugmalari — bitta marta ulanadi (varaq içi har safar qayta çiziladi) */
   sheet.addEventListener("click", function (e) {
     var b = e.target.closest ? e.target.closest("button") : null;
     if (!b) return;
@@ -319,10 +319,10 @@
     card.innerHTML =
       '<div class="fk-p1" data-fk>' +
         '<button class="fk-sk" type="button" data-skip="-5" aria-label="5 soniya orqaga" data-fk>' + ic.back5 + "</button>" +
-        '<button class="fk-pp" type="button" aria-label="Tinglash" data-fk>' + ic.pause + "</button>" +
+        '<button class="fk-pp" type="button" aria-label="Tinglaş" data-fk>' + ic.pause + "</button>" +
         '<button class="fk-sk" type="button" data-skip="5" aria-label="5 soniya oldinga" data-fk>' + ic.fwd5 + "</button>" +
         '<button class="fk-t" type="button" data-fk><b data-fk></b><span data-fk></span></button>' +
-        '<button class="fk-x" type="button" aria-label="Yopish" data-fk>' + ic.close + "</button>" +
+        '<button class="fk-x" type="button" aria-label="Yopiş" data-fk>' + ic.close + "</button>" +
       "</div>" +
       '<div class="fk-p2" data-fk>' +
         '<span class="fk-time" data-fk>0:00</span>' +
@@ -366,8 +366,8 @@
     }
     function show() {
       var lab = title(A.btn);
-      tEl.querySelector("b").innerHTML = lab.ar ? "<i data-fk>" + esc(lab.ar) + "</i>" : "Ustoz o‘qishi";
-      tEl.querySelector("span").textContent = (lab.sec ? lab.sec + " · " : "") + "ustoz o‘qishi";
+      tEl.querySelector("b").innerHTML = lab.ar ? "<i data-fk>" + esc(lab.ar) + "</i>" : "Ustoz öqişi";
+      tEl.querySelector("span").textContent = (lab.sec ? lab.sec + " · " : "") + "ustoz öqişi";
       card.hidden = false;
       requestAnimationFrame(function () {
         card.classList.add("in");
@@ -382,7 +382,7 @@
       mark(false); A.btn = null;
     }
 
-    /* kitobning pleyeri `new Audio()` bilan yaratiladi — qobiq o'sha elementga ulanadi */
+    /* kitobning pleyeri `new Audio()` bilan yaratiladi — qobiq öşa elementga ulanadi */
     var Native = window.Audio;
     if (Native) {
       var Hooked = function (src) {
@@ -398,8 +398,8 @@
           if (A.chain) {
             var list = allAu(), i = list.indexOf(A.btn), nx = i >= 0 ? list[i + 1] : null;
             if (nx) {
-              // Kitobning o'z «ended» ishlovchisi ham shu yerda — u tugmani tozalab bo'lgach
-              // keyingisini boshlaymiz (aks holda yangi tugma darrov o'chib qoladi).
+              // Kitobning öz «ended» işlovçisi ham şu yerda — u tugmani tozalab bölgaç
+              // keyingisini boşlaymiz (aks holda yangi tugma darrov öçib qoladi).
               setTimeout(function () {
                 A.pending = nx; nx.click();
                 var h = hostOf(nx); if (h && h.scrollIntoView) h.scrollIntoView({ block: "center", behavior: "smooth" });
@@ -415,14 +415,14 @@
       window.Audio = Hooked;
     }
 
-    /* kitobdagi tugma bosilishi (qobiqning o'z tugmalari hisobga olinmaydi) */
+    /* kitobdagi tugma bosilişi (qobiqning öz tugmalari hisobga olinmaydi) */
     document.addEventListener("click", function (e) {
       var t = e.target;
       if (!t || !t.closest || t.closest("[data-fk]")) return;
       var b = t.closest(".au[data-dur]");
       if (b) { A.pending = b; return; }
       if (t.closest(".sb")) return;
-      if (t.closest(".dl, .mh-player")) A.pending = null;   // so'zlashuv pleyeri — qobiq aralashmaydi
+      if (t.closest(".dl, .mh-player")) A.pending = null;   // sözlaşuv pleyeri — qobiq aralaşmaydi
     }, true);
 
     pp.addEventListener("click", function () {
@@ -458,7 +458,7 @@
       if (A.chain && A.loop) { A.loop = false; loopB.classList.remove("on"); if (A.el) A.el.loop = false; }
     });
 
-    /* vaqt chizig'ini surish */
+    /* vaqt çiziğini suriş */
     function seekTo(x) {
       if (!A.el) return;
       var r = seek.getBoundingClientRect(), d = dur();

@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Firdavs kitoblari</title>
-<meta name="description" content="Madina kitobi, Qoida sharhlari va o‘quvchi daftarlari — bitta kutubxonada, oflayn.">
+<meta name="description" content="Madina kitobi, Qoida şarhlari va öquvçi daftarlari — bitta kutubxonada, oflayn.">
 <meta name="theme-color" content="#FBF9F2" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#27251E" media="(prefers-color-scheme: dark)">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -80,7 +80,7 @@
   .cv.big { width: 56px; height: 74px; }
   .cv.big b { font-size: 2.1rem; }
 
-  /* ---- davom etish ---- */
+  /* ---- davom etiş ---- */
   .cont {
     display: flex; align-items: center; gap: 14px; margin: 16px 0 4px; padding: 12px 14px;
     background: var(--cs); border-radius: 14px; color: inherit; text-decoration: none;
@@ -94,14 +94,14 @@
   .cont .chev { flex: none; color: var(--c); }
   .chev { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
 
-  /* ---- o'qilgan ulush chizig'i ---- */
+  /* ---- öqilgan uluş çiziği ---- */
   .pb { display: block; height: 4px; border-radius: 2px; background: var(--line); overflow: hidden; }
   .pb i { display: block; height: 100%; border-radius: 2px; background: var(--c, var(--accent)); }
   @supports (background: color-mix(in srgb, red 10%, white)) {
     .pb { background: color-mix(in srgb, var(--c, var(--accent)) 24%, transparent); }
   }
 
-  /* ---- bo'limlar (birinchi ekran) ---- */
+  /* ---- bölimlar (birinçi ekran) ---- */
   .cats { display: flex; flex-direction: column; gap: 10px; margin: 22px 0 0; }
   .cat {
     display: flex; align-items: center; gap: 14px; padding: 12px 14px;
@@ -122,7 +122,7 @@
   .cat .s { display: block; font-size: 0.76rem; color: var(--muted); margin-top: 2px; }
   .cat .chev { flex: none; color: var(--line); }
 
-  /* ---- kitoblar ro'yxati (ikkinchi ekran) ---- */
+  /* ---- kitoblar röyxati (ikkinçi ekran) ---- */
   .books { display: flex; flex-direction: column; margin-top: 12px; }
   .book {
     display: flex; align-items: center; gap: 14px; padding: 11px 2px;
@@ -174,7 +174,7 @@
   <a class="cont" id="davom" hidden>
     <span class="cv big" id="dv-cv"><b></b></span>
     <span class="cx">
-      <span class="k">Davom etish</span>
+      <span class="k">Davom etiş</span>
       <span class="t" id="dv-t"></span>
       <span class="s" id="dv-s"></span>
       <span class="pb"><i id="dv-p"></i></span>
@@ -185,8 +185,8 @@
   <main id="view"></main>
 
   <div class="install" id="install" hidden>
-    <div><b>Ilova sifatida o‘rnatish</b><span id="inst-txt">Bosh ekranga qo‘shilsa, internetsiz ham ochiladi.</span></div>
-    <button type="button" id="inst-btn">O‘rnatish</button>
+    <div><b>Ilova sifatida örnatiş</b><span id="inst-txt">Boş ekranga qöşilsa, internetsiz ham oçiladi.</span></div>
+    <button type="button" id="inst-btn">Örnatiş</button>
   </div>
 
   <footer class="foot">
@@ -194,7 +194,7 @@
     <span id="ver"></span>
   </footer>
 </div>
-<div class="toast" id="toast" hidden><span>Kitoblarning yangi nusxasi bor.</span><button type="button" id="reload">Yangilash</button></div>
+<div class="toast" id="toast" hidden><span>Kitoblarning yangi nusxasi bor.</span><button type="button" id="reload">Yangilaş</button></div>
 
 <script>
 (function () {
@@ -225,12 +225,12 @@
     if (b) b.innerHTML = themeIcon();
   }
 
-  /* ---- bo'limlar ---- */
+  /* ---- bölimlar ---- */
   var CATS = {
-    madina: { kind: "asl", uz: "Madina kitobi", ar: "دُرُوسُ اللُّغَةِ العَرَبِيَّةِ", s: "Asl matn — arabcha darslik", cls: "k-asl" },
-    qoida: { kind: "qoida", uz: "Qoida — sharh", ar: "شَرْحُ الدُّرُوسِ", s: "Har darsning o‘zbekcha sharhi", cls: "k-qoida" },
-    daftar: { kind: "daftar", uz: "O‘quvchi daftari", ar: "كُرَّاسَةُ الطَّالِبِ", s: "Reja, mashq, lug‘at va imlo", cls: "k-daftar" },
-    audio: { kind: "audio", uz: "Kitob audiolari", ar: "مَعَايِيرُ القِرَاءَةِ", s: "Ustoz o‘qigan normativ matnlar", cls: "k-audio" }
+    madina: { kind: "asl", uz: "Madina kitobi", ar: "دُرُوسُ اللُّغَةِ العَرَبِيَّةِ", s: "Asl matn — arabça darslik", cls: "k-asl" },
+    qoida: { kind: "qoida", uz: "Qoida — şarh", ar: "شَرْحُ الدُّرُوسِ", s: "Har darsning özbekça şarhi", cls: "k-qoida" },
+    daftar: { kind: "daftar", uz: "Öquvçi daftari", ar: "كُرَّاسَةُ الطَّالِبِ", s: "Reja, maşq, luğat va imlo", cls: "k-daftar" },
+    audio: { kind: "audio", uz: "Kitob audiolari", ar: "مَعَايِيرُ القِرَاءَةِ", s: "Ustoz öqigan normativ matnlar", cls: "k-audio" }
   };
   var ORDER = ["madina", "qoida", "daftar", "audio"];
   var books = [], audioCount = {};
@@ -252,7 +252,7 @@
       (c ? '<a class="ib" href="#" aria-label="Orqaga">' + ic.back + "</a>" : "") +
       '<div class="t-txt"><h1>' + esc(c ? c.uz : "Firdavs kitoblari") + "</h1>" +
       '<div class="t-ar">' + (c ? c.ar : "كُتُبُ الفِرْدَوْسِ") + "</div>" +
-      (c ? '<p class="t-sub">' + esc(c.s) + "</p>" : '<p class="t-sub">Madina kitobi · Qoida sharhlari · o‘quvchi daftarlari</p>') +
+      (c ? '<p class="t-sub">' + esc(c.s) + "</p>" : '<p class="t-sub">Madina kitobi · Qoida şarhlari · öquvçi daftarlari</p>') +
       "</div>" +
       '<button class="ib" id="theme" type="button" aria-label="Mavzu">' + themeIcon() + "</button>";
     document.getElementById("theme").addEventListener("click", function () {
@@ -261,7 +261,7 @@
     var back = top.querySelector("a.ib");
     if (back) back.addEventListener("click", function (e) {
       e.preventDefault();
-      // bo'lim kutubxonadan ochilgan bo'lsa — tarixda ortga (ortiqcha yozuv qolmasin)
+      // bölim kutubxonadan oçilgan bölsa — tarixda ortga (ortiqça yozuv qolmasin)
       if (fromHome && history.length > 1) { fromHome = false; history.back(); }
       else location.hash = "";
     });
@@ -271,7 +271,7 @@
     if (e.target.closest && e.target.closest("a.cat")) fromHome = true;
   }, true);
 
-  /* ---- birinchi ekran: bo'limlar ---- */
+  /* ---- birinçi ekran: bölimlar ---- */
   function renderHome() {
     renderTop(null);
     renderDavom();
@@ -284,7 +284,7 @@
         sub = tot ? tot + " ta audio · " + withAu.length + " kitobda" : c.s;
       } else {
         var started = list.filter(function (b) { return progress(b).pct > 0; }).length;
-        sub = list.length + " kitob" + (started ? " · " + started + " tasi boshlangan" : " · " + c.s);
+        sub = list.length + " kitob" + (started ? " · " + started + " tasi boşlangan" : " · " + c.s);
       }
       var art = key === "audio"
         ? '<span class="ni">' + ic.wave + "</span>"
@@ -299,7 +299,7 @@
     document.getElementById("view").innerHTML = h + "</div>";
   }
 
-  /* ---- ikkinchi ekran: jildlar ---- */
+  /* ---- ikkinçi ekran: jildlar ---- */
   function renderCat(key) {
     var c = CATS[key];
     renderTop(key);
@@ -311,7 +311,7 @@
         href = "normativ.html?kitob=" + encodeURIComponent(b.slug);
         var n = audioCount[b.audio];
         st = b.audio
-          ? "<em>" + ic.wave + (n ? n + " ta audio" : "audio ro‘yxati") + "</em>"
+          ? "<em>" + ic.wave + (n ? n + " ta audio" : "audio röyxati") + "</em>"
           : "<span>tez kunda</span>";
         off = !b.audio;
       } else {
@@ -319,8 +319,8 @@
         var p = progress(b);
         st = p.pct > 0
           ? '<span class="pb"><i style="width:' + Math.min(100, Math.max(4, p.pct)) + '%"></i></span>' +
-            (p.n ? "<span><b>" + p.done + "</b>/" + p.n + " bo‘lim</span>" : "<span><b>" + p.pct + "%</b></span>")
-          : "<span>hali ochilmagan</span>";
+            (p.n ? "<span><b>" + p.done + "</b>/" + p.n + " bölim</span>" : "<span><b>" + p.pct + "%</b></span>")
+          : "<span>hali oçilmagan</span>";
         if (b.audio) st += '<em data-au="' + esc(b.audio) + '">' + ic.wave + (audioCount[b.audio] ? audioCount[b.audio] + " ta audio" : "audio") + "</em>";
       }
       h += '<a class="book' + (off ? " off" : "") + '" href="' + esc(href) + '">' +
@@ -330,11 +330,11 @@
         '<span class="b-st">' + st + "</span></span>" + CHEV + "</a>";
     });
     h += "</div>";
-    if (key === "audio") h += '<p class="hint">Audiolar kitob ichida ham bor: mavzu yonidagi ▶ tugma.</p>';
+    if (key === "audio") h += '<p class="hint">Audiolar kitob içida ham bor: mavzu yonidagi ▶ tugma.</p>';
     document.getElementById("view").innerHTML = h;
   }
 
-  /* ---- davom etish kartasi ---- */
+  /* ---- davom etiş kartasi ---- */
   function renderDavom() {
     var last = null, lastBook = null;
     books.forEach(function (b) {
@@ -348,13 +348,13 @@
     d.querySelector("#dv-cv b").textContent = AR[lastBook.juz];
     document.getElementById("dv-t").textContent = lastBook.uz;
     document.getElementById("dv-s").textContent =
-      (last.label ? last.label + " · " : "") + last.pct + "% o‘qildi" +
-      (last.n ? " · " + last.done + "/" + last.n + " bo‘lim" : "");
+      (last.label ? last.label + " · " : "") + last.pct + "% öqildi" +
+      (last.n ? " · " + last.done + "/" + last.n + " bölim" : "");
     document.getElementById("dv-p").style.width = Math.min(100, Math.max(4, last.pct)) + "%";
     d.hidden = false;
   }
 
-  /* ---- yo'l (#madina, #qoida, #daftar, #audio) ---- */
+  /* ---- yöl (#madina, #qoida, #daftar, #audio) ---- */
   function route() {
     var key = (location.hash || "").replace("#", "");
     if (CATS[key]) renderCat(key); else renderHome();
@@ -365,7 +365,7 @@
   fetch("app/books.json").then(function (r) { return r.json(); }).then(function (all) {
     books = all;
     route();
-    /* audio sonlari — ro'yxatlardan (oflayn keshda bor), kelgach ekran yangilanadi */
+    /* audio sonlari — röyxatlardan (oflayn keşda bor), kelgaç ekran yangilanadi */
     var ids = {};
     books.forEach(function (b) { if (b.audio) ids[b.audio] = 1; });
     var keys = Object.keys(ids);
@@ -376,7 +376,7 @@
     })).then(route);
   });
 
-  /* versiya: ishlayotgan nusxa (oflayn xizmatchidan), u javob bermasa — tarmoqdagi version.json */
+  /* versiya: işlayotgan nusxa (oflayn xizmatçidan), u javob bermasa — tarmoqdagi version.json */
   var verEl = document.getElementById("ver");
   function showVer(v) { if (v && v.version) verEl.textContent = "Nusxa " + v.version + " · " + String(v.built || "").slice(0, 10); }
   function activeVersion(cb) {
@@ -393,15 +393,15 @@
     else fetch("version.json", { cache: "no-store" }).then(function (r) { return r.json(); }).then(showVer).catch(function () {});
   });
 
-  /* oflayn xizmatchi. Yangi nusxa: o'rnatilayotganda — «yuklanmoqda», o'rnatilib kutayotganda — «Yangilash» tugmasi.
-     MUHIM: kutayotgan (waiting) nusxa har ochilishda tekshiriladi — yuklanish tugagunicha sahifa yopilgan bo'lsa ham. */
+  /* oflayn xizmatçi. Yangi nusxa: örnatilayotganda — «yuklanmoqda», örnatilib kutayotganda — «Yangilaş» tugmasi.
+     MUHIM: kutayotgan (waiting) nusxa har oçilişda tekşiriladi — yuklaniş tugaguniça sahifa yopilgan bölsa ham. */
   var st = document.getElementById("st-off");
   function status(ok, text) { st.className = ok ? "st ok" : "st"; st.lastElementChild.textContent = text; }
   if ("serviceWorker" in navigator) {
-    var hadSW = !!navigator.serviceWorker.controller;   // birinchi o'rnatishda sahifa qayta yuklanmasin
+    var hadSW = !!navigator.serviceWorker.controller;   // birinçi örnatişda sahifa qayta yuklanmasin
     navigator.serviceWorker.register("sw.js").then(function (reg) {
-      function ready() { status(true, "Internetsiz ham ochiladi"); }
-      function offer(w) {                                 // yangi nusxa tayyor — foydalanuvchi «Yangilash» bosadi
+      function ready() { status(true, "Internetsiz ham oçiladi"); }
+      function offer(w) {                                 // yangi nusxa tayyor — foydalanuvçi «Yangilaş» bosadi
         ready();
         var t = document.getElementById("toast"); t.hidden = false;
         document.getElementById("reload").onclick = function () { t.hidden = true; status(false, "Yangilanmoqda…"); w.postMessage("SKIP_WAITING"); };
@@ -419,11 +419,11 @@
       else if (reg.active) ready();
       reg.addEventListener("updatefound", function () { track(reg.installing); });
       navigator.serviceWorker.addEventListener("controllerchange", function () { if (hadSW) location.reload(); });
-      reg.update().catch(function () {});                 // har ochilishda yangilanish tekshiruvi
-    }).catch(function () { status(false, "Oflayn rejim faqat https yoki o‘rnatilgan ilovada ishlaydi"); });
-  } else status(false, "Bu brauzerda oflayn rejim yo‘q");
+      reg.update().catch(function () {});                 // har oçilişda yangilaniş tekşiruvi
+    }).catch(function () { status(false, "Oflayn rejim faqat https yoki örnatilgan ilovada işlaydi"); });
+  } else status(false, "Bu brauzerda oflayn rejim yöq");
 
-  /* o'rnatish */
+  /* örnatiş */
   var inst = document.getElementById("install"), deferred = null;
   var standalone = window.matchMedia("(display-mode: standalone)").matches || navigator.standalone;
   window.addEventListener("beforeinstallprompt", function (e) {
@@ -435,10 +435,10 @@
   var isIOS = /iphone|ipad|ipod/i.test(navigator.userAgent);
   if (isIOS && !standalone) {
     inst.hidden = false; document.getElementById("inst-btn").hidden = true;
-    document.getElementById("inst-txt").textContent = "Safari’da «Ulashish» tugmasi → «Bosh ekranga qo‘shish».";
+    document.getElementById("inst-txt").textContent = "Safari’da «Ulaşiş» tugmasi → «Boş ekranga qöşiş».";
   }
 
-  renderTop(null);   // kitoblar yuklangunicha sarlavha turadi
+  renderTop(null);   // kitoblar yuklanguniça sarlavha turadi
 })();
 </script>
 </body>
